@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row mb-4">
+
+<div class="col-md-8">
+<h2 class="fw-bold text-white">
+<i class="fas fa-user-circle me-2"></i>
+Patient Dashboard
+</h2>
+
+<p class="text-light">
+Welcome to Smart Hemoglobin Monitoring System
+</p>
+</div>
+
+<div class="col-md-4 text-end">
+<a href="/logout" class="btn btn-danger">
+<i class="fas fa-sign-out-alt me-2"></i>
+Logout
+</a>
+</div>
+
+</div>
+
+<div class="row g-4">
+
+<!-- PROFILE -->
+<div class="col-md-5">
+
+<div class="card card-glass shadow-lg border-0 p-4 h-100">
+
+<div class="text-center mb-3">
+
+<div class="mx-auto rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+style="width:90px;height:90px;font-size:38px;">
+
+<i class="fas fa-user-injured"></i>
+
+</div>
+
+</div>
+
+<h4 class="text-center text-primary fw-bold mb-4">
+{{ patient.first_name }} {{ patient.last_name }}
+</h4>
+
+<p><strong>Email :</strong> {{ patient.email }}</p>
+<p><strong>Mobile :</strong> {{ patient.mobile }}</p>
+
+<p>
+<strong>Gender :</strong>
+
+{% if patient.gender == "Male" %}
+<span class="badge bg-info">Male</span>
+{% else %}
+<span class="badge" style="background:#e83e8c;">Female</span>
+{% endif %}
+
+</p>
+
+<!-- Show only for Female -->
+{% if patient.gender == "Female" %}
+
+{% if phase %}
+<p><strong>Phase :</strong> {{ phase }}</p>
+{% endif %}
+
+{% if cause %}
+<p><strong>Cause :</strong> {{ cause }}</p>
+{% endif %}
+
+{% endif %}
+
+<hr>
+
+<a href="/capture" class="btn btn-success w-100 mb-2">
+<i class="fas fa-heartbeat me-2"></i>
+Capture Health Data
+</a>
+
+<a href="/download/{{ patient.email }}" class="btn btn-primary w-100">
+<i class="fas fa-file-pdf me-2"></i>
+Download PDF
+</a>
+
+</div>
+
+</div>
+
+<!-- HEALTH DATA -->
+<div class="col-md-7">
+
+<div class="card card-glass shadow-lg border-0 p-4 h-100">
+
+<h4 class="text-success fw-bold mb-4">
+<i class="fas fa-notes-medical me-2"></i>
+Latest Health Report
+</h4>
+
+{% if data %}
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<div class="card border-0 shadow-sm p-3 text-center">
+<h6 class="text-muted">Heart Rate</h6>
+<h3 class="text-danger">{{ data.heart_rate }}</h3>
+<p>BPM</p>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card border-0 shadow-sm p-3 text-center">
+<h6 class="text-muted">SpO2</h6>
+<h3 class="text-primary">{{ data.spo2 }}</h3>
+<p>%</p>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card border-0 shadow-sm p-3 text-center">
+<h6 class="text-muted">Hemoglobin</h6>
+<h3 class="text-success">{{ data.hemoglobin }}</h3>
+<p>g/dL</p>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card border-0 shadow-sm p-3 text-center">
+<h6 class="text-muted">Status</h6>
+
+{% if data.status == "Normal" %}
+<h3 class="text-success">Normal</h3>
+{% else %}
+<h3 class="text-danger">Risk</h3>
+{% endif %}
+
+<p>Condition</p>
+</div>
+</div>
+
+</div>
+
+<hr>
+
+<p class="text-muted mb-0">
+Last Updated :
+<strong>{{ data.date }}</strong>
+</p>
+
+{% else %}
+
+<div class="alert alert-warning">
+<i class="fas fa-exclamation-triangle me-2"></i>
+No Health Data Available. Please click Capture Button.
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

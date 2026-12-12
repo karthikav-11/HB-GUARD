@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row align-items-center mt-5">
+
+<div class="col-md-7 text-white">
+
+<h1 class="display-4 fw-bold">
+Smart Hemoglobin Monitoring System
+</h1>
+
+<p class="lead mt-4">
+IoT Based Non-Invasive Hemoglobin Monitoring using ESP32, MAX30102,
+Real-Time Dashboard, Doctor Monitoring and PDF Report Generation.
+</p>
+
+<div class="mt-4">
+
+<a href="/doctor" class="btn btn-light btn-lg me-3">
+<i class="fas fa-user-md me-2"></i>
+Doctor Login
+</a>
+
+<a href="/patient" class="btn btn-primary btn-lg">
+<i class="fas fa-user me-2"></i>
+Patient Login
+</a>
+
+</div>
+
+</div>
+
+<div class="col-md-5">
+
+<div class="card card-glass p-4 text-center">
+
+<img src="https://images.unsplash.com/photo-1584515933487-779824d29309"
+class="img-fluid rounded mb-3">
+
+<h4 class="text-primary fw-bold">
+Live Hemoglobin Monitoring
+</h4>
+
+<p>
+Monitor Heart Rate, SpO2 and Estimated Hemoglobin
+with smart IoT healthcare system.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row mt-5 g-4">
+
+<div class="col-md-4">
+<div class="card card-glass p-4 text-center h-100">
+<i class="fas fa-heartbeat fa-3x text-danger mb-3"></i>
+<h5>Real-Time Monitoring</h5>
+<p>Live capture from MAX30102 sensor.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card card-glass p-4 text-center h-100">
+<i class="fas fa-file-pdf fa-3x text-primary mb-3"></i>
+<h5>PDF Reports</h5>
+<p>Generate and download patient reports instantly.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card card-glass p-4 text-center h-100">
+<i class="fas fa-envelope fa-3x text-success mb-3"></i>
+<h5>Email Alerts</h5>
+<p>Doctor can send reports directly via email.</p>
+</div>
+</div>
+
+</div>
+
+{% endblock %}

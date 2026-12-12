@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center mt-4">
+
+<div class="col-md-7">
+
+<div class="card card-glass shadow-lg border-0 p-4">
+
+<div class="text-center mb-4">
+
+<div class="mx-auto mb-3 rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+style="width:80px;height:80px;font-size:35px;">
+
+<i class="fas fa-user-plus"></i>
+
+</div>
+
+<h2 class="text-primary fw-bold">Patient Registration</h2>
+
+<p class="text-muted">
+Create your account for Smart Hemoglobin Monitoring System
+</p>
+
+</div>
+
+<form method="POST">
+
+<!-- Basic Details -->
+<div class="row">
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Email Address</label>
+<input type="email" name="email" class="form-control"
+placeholder="Enter Email" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Password</label>
+<input type="password" name="password" class="form-control"
+placeholder="Enter Password" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">First Name</label>
+<input type="text" name="fname" class="form-control"
+placeholder="Enter First Name" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Last Name</label>
+<input type="text" name="lname" class="form-control"
+placeholder="Enter Last Name" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Mobile Number</label>
+<input type="text" name="mobile" class="form-control"
+placeholder="Enter Mobile Number" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Gender</label>
+<select name="gender" id="gender"
+class="form-select"
+required onchange="toggleFemaleFields()">
+
+<option value="">Select Gender</option>
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+
+</select>
+</div>
+
+</div>
+
+<!-- Female Fields -->
+<div id="femaleFields" style="display:none;">
+
+<hr>
+
+<h5 class="text-danger mb-3">
+<i class="fas fa-female me-2"></i>
+Female Health Details
+</h5>
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+<label class="form-label">LMP Date</label>
+<input type="date" name="lmp_date" class="form-control">
+</div>
+
+<div class="col-md-4 mb-3">
+<label class="form-label">Cycle Length</label>
+<input type="number" name="cycle_length"
+class="form-control"
+placeholder="28">
+</div>
+
+<div class="col-md-4 mb-3">
+<label class="form-label">Flow Level</label>
+<select name="flow_level" class="form-select">
+<option value="Low">Low</option>
+<option value="Normal" selected>Normal</option>
+<option value="High">High</option>
+</select>
+</div>
+
+</div>
+
+</div>
+
+<button class="btn btn-primary w-100 py-2 mt-3">
+<i class="fas fa-user-check me-2"></i>
+Register Now
+</button>
+
+</form>
+
+<div class="text-center mt-4">
+
+Already Registered?
+
+<a href="/patient" class="text-primary fw-bold text-decoration-none">
+Login Here
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function toggleFemaleFields() {
+
+    var gender = document.getElementById("gender").value;
+    var femaleFields = document.getElementById("femaleFields");
+
+    if (gender === "Female") {
+        femaleFields.style.display = "block";
+    } else {
+        femaleFields.style.display = "none";
+    }
+}
+
+</script>
+
+{% endblock %}

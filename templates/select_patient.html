@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Select Patient</h3>
+
+<form method="POST" class="card p-4 shadow w-50">
+    <label class="form-label">Choose Patient Email</label>
+    <select name="patient_email" class="form-control mb-3" required>
+        {% for p in patients %}
+        <option value="{{p.email}}">{{p.email}}</option>
+        {% endfor %}
+    </select>
+
+    <button class="btn btn-primary">View Dashboard</button>
+</form>
+
+{% endblock %}

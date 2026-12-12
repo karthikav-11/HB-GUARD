@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">Patient Monitoring - {{email}}</h3>
+
+<div class="mb-3">
+    <a href="/download_csv/{{email}}" class="btn btn-secondary">Download CSV</a>
+    <a href="/download_pdf/{{email}}" class="btn btn-danger">Download PDF</a>
+    <a href="/capture/{{email}}" class="btn btn-success">Capture Now</a>
+</div>
+
+<!-- Prediction -->
+<div class="alert alert-info text-center">
+    <strong>Predicted Hb:</strong> <span id="prediction">Loading...</span>
+</div>
+
+<!-- Graph -->
+<div class="card p-4 shadow mb-3">
+    <canvas id="hbChart"></canvas>
+</div>
+
+<!-- Extra Info -->
+<div class="card p-3 shadow">
+
+    <h5>Latest Status</h5>
+
+    <p><strong>Status:</strong> <span id="status">-</span></p>
+    <p><strong>Phase:</strong> <span id="phase">-</span></p>
+    <p><strong>Cause:</strong> <span id="cause">-</span></p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+let chart;
+
+function loadData(){
+
+    fetch("/api/graph/{{email}}")
+    .then(res => res.json())
+    .then(data => {
+
+        // Prediction
+        document.getElementById("prediction").innerText = data.prediction;
+
+        // Destroy old chart
+        if(chart) chart.destroy();
+
+        // Phase colors
+        const colors = data.phases.map(p => {
+            if(p === "Menstrual") return "red";
+            if(p === "Follicular") return "blue";
+            if(p === "Luteal") return "green";
+            return "gray";
+        });
+
+        chart = new Chart(document.getElementById("hbChart"), {
+            type: 'line',
+            data: {
+                labels: data.dates,
+                datasets: [{
+                    label: "Hemoglobin (Hb)",
+                    data: data.hb,
+                    borderWidth: 2,
+                    segment: {
+                        borderColor: ctx => colors[ctx.p0DataIndex]
+                    }
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        // Latest values
+        let last = data.hb.length - 1;
+
+        if(last >= 0){
+            let hb = data.hb[last];
+
+            if(hb >= 12){
+                document.getElementById("status").innerHTML =
+                    "<span class='badge bg-success'>Normal</span>";
+            } else {
+                document.getElementById("status").innerHTML =
+                    "<span class='badge bg-danger'>Risk</span>";
+            }
+
+            document.getElementById("phase").innerText = data.phases[last] || "N/A";
+
+            document.getElementById("cause").innerText =
+                (data.phases[last] === "Menstrual") ? "Menstrual" : "Other";
+        }
+
+    });
+}
+
+// Auto refresh every 5 sec
+setInterval(loadData, 5000);
+loadData();
+
+</script>
+
+{% endblock %}

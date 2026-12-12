@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row mb-4">
+
+<div class="col-md-8">
+<h2 class="fw-bold text-white">
+<i class="fas fa-users me-2"></i>
+Registered Patients
+</h2>
+<p class="text-light">
+Doctor Panel - View, Monitor, Download Reports and Send Mail
+</p>
+</div>
+
+<div class="col-md-4 text-end">
+<a href="/logout" class="btn btn-danger">
+<i class="fas fa-sign-out-alt me-2"></i>
+Logout
+</a>
+</div>
+
+</div>
+
+{% if patients %}
+
+<div class="card card-glass shadow-lg border-0 p-3">
+
+<div class="table-responsive">
+
+<table class="table table-hover align-middle">
+
+<thead class="table-primary text-center">
+
+<tr>
+<th>#</th>
+<th>Email</th>
+<th>Patient Name</th>
+<th>Mobile</th>
+<th>Gender</th>
+<th>Latest Hb</th>
+<th>Status</th>
+<th width="320">Actions</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for p in patients %}
+
+<tr class="text-center">
+
+<td>{{ loop.index }}</td>
+
+<td>{{ p.email }}</td>
+
+<td class="fw-semibold">
+{{ p.first_name }} {{ p.last_name }}
+</td>
+
+<td>{{ p.mobile }}</td>
+
+<!-- Gender -->
+<td>
+
+{% if p.gender == "Male" %}
+<span class="badge bg-info px-3 py-2">
+<i class="fas fa-mars me-1"></i> Male
+</span>
+
+{% else %}
+<span class="badge px-3 py-2"
+style="background:#e83e8c;">
+<i class="fas fa-venus me-1"></i> Female
+</span>
+{% endif %}
+
+</td>
+
+<!-- Hb -->
+<td>
+
+{% if p.hemoglobin %}
+<span class="fw-bold text-primary">
+{{ p.hemoglobin }}
+</span>
+{% else %}
+-
+{% endif %}
+
+</td>
+
+<!-- Status -->
+<td>
+
+{% if p.status == "Normal" %}
+<span class="badge bg-success px-3 py-2">
+Normal
+</span>
+
+{% elif p.status == "Risk" %}
+<span class="badge bg-danger px-3 py-2">
+Risk
+</span>
+
+{% else %}
+-
+{% endif %}
+
+</td>
+
+<!-- Actions -->
+<td>
+
+<a href="/record/{{ p.email }}"
+class="btn btn-info btn-sm mb-1">
+<i class="fas fa-eye"></i>
+View
+</a>
+
+<a href="/download/{{ p.email }}"
+class="btn btn-primary btn-sm mb-1">
+<i class="fas fa-file-pdf"></i>
+PDF
+</a>
+
+<a href="/send_mail/{{ p.email }}"
+class="btn btn-success btn-sm mb-1">
+<i class="fas fa-envelope"></i>
+Mail
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-warning shadow">
+
+<i class="fas fa-exclamation-circle me-2"></i>
+No patients registered yet.
+
+</div>
+
+{% endif %}
+
+{% endblock %}
